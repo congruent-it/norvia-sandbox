@@ -3,7 +3,7 @@
   console's DashboardTrailSource searches Message trails through. One replica, and no volume: it keeps its telemetry in memory, so
   history does not survive a restart (retention is a separate issue). OTLP is unauthenticated, reachable only inside the cluster; the
   telemetry API takes an API key, generated at install and kept on upgrade like the other keys. The UI keeps the dashboard's browser
-  token (it is in the pod's log) and has no Ingress.
+  token (it is in the pod's log) and has an Ingress only with telemetry.dashboard.ingress.enabled.
 */ -}}
 {{- $dashboard := .Values.telemetry.dashboard -}}
 {{- $existing := lookup "v1" "Secret" .Release.Namespace "dashboard-api-key" -}}
@@ -82,6 +82,10 @@ spec:
               value: "true"
             - name: ASPNETCORE_URLS
               value: http://+:{{ $dashboard.ports.ui }}
+            # The ingress controller ends TLS and speaks http to the pod. The dashboard checks a WebSocket's Origin against its own request
+            # scheme and host, so it must read X-Forwarded-Proto and -Host or it rejects the UI's https origin (telemetry.dashboard.ingress).
+            - name: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+              value: "true"
             - name: DASHBOARD__OTLP__GRPCENDPOINTURL
               value: http://+:{{ $dashboard.ports.otlpGrpc }}
             - name: DASHBOARD__OTLP__HTTPENDPOINTURL

@@ -55,3 +55,40 @@ spec:
                   name: http
 ---
 {{- end }}
+{{- if .Values.telemetry.dashboard.ingress.enabled }}
+{{- /* The Aspire dashboard's UI (opt-in). Not in norvia.exposedApplications: it listens on its own port, not appPort, and has no /health for the smoke run. */ -}}
+{{- $dashboard := .Values.telemetry.dashboard }}
+{{- $dashboardHost := printf "%s.%s" $dashboard.ingress.host (required "edge.baseDomain is required: every UI and API gets <name>.<baseDomain>" .Values.edge.baseDomain) }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aspire-dashboard
+  labels:
+    app.kubernetes.io/name: aspire-dashboard
+    {{- include "norvia.labels" . | nindent 4 }}
+  {{- $dashboardAnnotations := merge (deepCopy .Values.edge.ingress.annotations) (deepCopy $internal.annotations) }}
+  {{- if and .Values.edge.tls.enabled .Values.edge.tls.clusterIssuer }}{{ $_ := set $dashboardAnnotations "cert-manager.io/cluster-issuer" .Values.edge.tls.clusterIssuer }}{{ end }}
+  {{- with $dashboardAnnotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  ingressClassName: {{ $internal.className }}
+  {{- if .Values.edge.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ $dashboardHost }}
+      secretName: aspire-dashboard-tls
+  {{- end }}
+  rules:
+    - host: {{ $dashboardHost }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: aspire-dashboard
+                port:
+                  name: ui
+{{- end }}

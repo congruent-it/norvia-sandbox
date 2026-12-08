@@ -135,7 +135,7 @@ edge:
 
 # Telemetry phase 1 (#931, ADR 0027, ADR 0053): the standalone Aspire dashboard. Every application sends OTLP to it, and the Integration
 # console searches Message trails through its telemetry API (DashboardTrailSource), as under Aspire. It holds its telemetry in memory, so
-# history does not survive a restart; retention is a separate issue. The UI has no Ingress: reach it with kubectl port-forward.
+# history does not survive a restart; retention is a separate issue. The UI has no Ingress unless telemetry.dashboard.ingress.enabled; otherwise reach it with kubectl port-forward.
 telemetry:
   dashboard:
     # The newest tag MCR publishes (checked 20 November 2026): the Aspire 17 packages have no dashboard image yet. Move it to the packages' major.minor once one exists (#1057).
@@ -144,6 +144,11 @@ telemetry:
     ports: { ui: 18888, otlpGrpc: 18889, otlpHttp: 18890 }
     # What it keeps (Dashboard:TelemetryLimits:MaxLogCount; the image's default is 10000).
     maxLogCount: 10000
+    # An Ingress for the UI, at <host>.<edge.baseDomain>, with the same TLS and internal-only restriction as the applications'. Off: port-forward.
+    # Only the UI port is routed (18888: the browser-token sign-in and the telemetry API, which asks for its API key); OTLP stays inside the cluster.
+    ingress:
+      enabled: false
+      host: aspire-dashboard
     resources:
       requests: { cpu: 50m, memory: 256Mi }
       limits: { memory: 768Mi }

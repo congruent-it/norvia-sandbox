@@ -49,6 +49,16 @@ The generated Secrets (`local-tokens`, `subscription-keys`, `endpoint-keys`, the
 
 The rest of `values.yaml` (the emulators' topics, the Personas, the token constants, the workers) repeats what the AppHost and the seed file hold, and the chart's template tests compare them: change one, change the other.
 
+## HTTPS on the homelab
+
+`*.home.arpa` is a private name, so Let's Encrypt cannot issue for it: the certificates come from the homelab CA through cert-manager. The chart installs neither. The homelab's K3s already has both: cert-manager, and a `ClusterIssuer` named `homelab-ca` (with `homelab-selfsigned` beside it), so nothing is applied for Norvia. [values-homelab.yaml](../../deploy/helm/norvia/values-homelab.yaml) names that issuer, turns TLS on and enables the dashboard's Ingress.
+
+1. **Check the issuer:** `kubectl get clusterissuer homelab-ca` shows `READY True`. Do not create or apply another `ClusterIssuer` of that name: it would replace the one the homelab's other services use. On another cluster, make a cert-manager `ClusterIssuer` backed by your CA and set `edge.tls.clusterIssuer` to its name.
+2. **Install** with `-f deploy/helm/norvia/values-homelab.yaml`. Each Ingress asks the issuer for a certificate in the Secret `<application>-tls`: `kubectl get certificate -n norvia` shows them turning `READY`.
+3. **Trust the CA** on every device that opens the sites. The certificates are valid only to a client that has the homelab CA (`homelab-ca.crt`) in its trust store; without it the browser warns, and the smoke script needs `-SkipCertificateCheck`. The dev container and the nodes already need it for the registry.
+
+The dashboard is then at `https://aspire-dashboard.norvia.home.arpa` (`telemetry.dashboard.ingress.enabled`). Its sign-in is the dashboard's browser token, which is in the pod's log: `kubectl logs deploy/aspire-dashboard -n norvia | grep -m1 'login?t='`. Only the UI port is routed; OTLP stays inside the cluster, and the telemetry API behind the same host asks for its API key. The Ingress has the same internal-only restriction as the others, and the smoke script does not cover it (it is not an application of the chart: no `/health`).
+
 ## The namespace is closed to the others
 
 Everything Norvia deploys is in one namespace, on a cluster other applications share (#938). The chart protects both sides:

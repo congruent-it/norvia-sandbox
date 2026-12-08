@@ -73,6 +73,7 @@ Describe 'the dashboard' -Skip:$script:helmMissing {
         (Get-EnvValue $dashboard 'DASHBOARD__OTLP__GRPCENDPOINTURL') | Should -Be 'http://+:18889'
         (Get-EnvValue $dashboard 'DASHBOARD__OTLP__HTTPENDPOINTURL') | Should -Be 'http://+:18890'
         (Get-EnvValue $dashboard 'ASPNETCORE_URLS') | Should -Be 'http://+:18888'
+        (Get-EnvValue $dashboard 'ASPNETCORE_FORWARDEDHEADERS_ENABLED') | Should -Be 'true'
     }
 
     It 'takes OTLP without a key but the telemetry API only with the generated one' {
@@ -92,8 +93,22 @@ Describe 'the dashboard' -Skip:$script:helmMissing {
         $otherKey | Should -Not -Be $key
     }
 
-    It 'has no Ingress: the UI is reached with a port-forward' {
+    It 'has no Ingress by default: the UI is reached with a port-forward' {
         Get-Doc $docs 'Ingress' 'aspire-dashboard' | Should -BeNullOrEmpty
+        Get-Doc $docs 'NetworkPolicy' 'allow-ingress-controller-dashboard' | Should -BeNullOrEmpty
+    }
+
+    It 'gets an Ingress on the UI port, with TLS and the internal-only restriction, when telemetry.dashboard.ingress.enabled' {
+        $on = Get-Rendered @('telemetry.dashboard.ingress.enabled=true', 'edge.tls.clusterIssuer=homelab-ca')
+        $text = (Get-Doc $on 'Ingress' 'aspire-dashboard').Text
+        $text | Should -Match 'host: aspire-dashboard\.norvia\.test'
+        $text | Should -Match 'secretName: aspire-dashboard-tls'
+        $text | Should -Match 'cert-manager\.io/cluster-issuer: homelab-ca'
+        $text | Should -Match 'router\.middlewares: norvia-internal-only@kubernetescrd'
+        $text | Should -Match '(?s)name: aspire-dashboard\s+port:\s+name: ui'
+        (Get-Doc $on 'NetworkPolicy' 'allow-ingress-controller-dashboard').Text | Should -Match 'port: 18888'
+        # Only the UI is routed: OTLP stays inside the cluster.
+        $text | Should -Not -Match '1888[09]'
     }
 
     It 'keeps the log limit as a value, as the dashboard calls it' {
