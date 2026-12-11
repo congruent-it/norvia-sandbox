@@ -10,19 +10,19 @@
     <PackageVersion Include="MessagePack" Version="2.5.307" />
   </ItemGroup>
   <ItemGroup Label="Aspire">
-    <PackageVersion Include="Aspire.Hosting.Azure.AppContainers" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.KeyVault" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.ApplicationInsights" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.ServiceBus" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.Sql" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Azure.AppContainers" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.KeyVault" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.ApplicationInsights" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.ServiceBus" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.Sql" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.1" />
     <PackageVersion Include="CommunityToolkit.Aspire.Hosting.SqlServer.Extensions" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Azure.Messaging.ServiceBus" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Azure.Storage.Blobs" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Azure.Messaging.ServiceBus" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Azure.Storage.Blobs" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="17.0.1" />
   </ItemGroup>
   <ItemGroup Label="Service defaults">
     <PackageVersion Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.6.0" />
