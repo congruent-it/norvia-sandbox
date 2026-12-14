@@ -18,6 +18,7 @@ public static class Palette
         ["green"] = new("#2f9e44", "#f1fbf3", "#d3f9d8", "#2f9e44"),     // ERP
         ["pink"] = new("#d6336c", "#fff0f6", "#ffdeeb", "#d6336c"),      // Integration console
         ["orange"] = new("#e8590c", "#fff4e6", "#ffe8cc", "#e8590c"),    // Simulator
+        ["grape"] = new("#9c36b5", "#fbf0fd", "#f3d9fa", "#9c36b5"),     // Estate health check
         ["lightgray"] = new("#adb5bd", "#f8f9fa", "#f1f3f5", "#adb5bd"), // planned (use with dashed)
     };
 
