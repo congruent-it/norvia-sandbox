@@ -42,7 +42,7 @@ rsvg-convert -w 2600 preview.svg -o preview.png     # check the layout; the SVG 
 | The application or an integration flow does it | The lane's own tint and outline |
 | Planned, or reference data | Grey, dashed |
 
-Each application keeps one colour in every diagram: Partner portal grey, Integration layer violet, TMS blue, ERP green, Driver app teal, Integration console pink, Simulator orange. Value streams use blue, green and orange. The tokens are `Palette.Tones` in the library; add a colour there, never inline.
+Each application keeps one colour in every diagram: Partner portal grey, Integration layer violet, TMS blue, ERP green, Driver app teal, Integration console pink, Simulator orange, Estate health check grape. Value streams use blue, green and orange. The tokens are `Palette.Tones` in the library; add a colour there, never inline.
 
 ## Arrows
 

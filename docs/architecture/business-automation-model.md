@@ -8,7 +8,7 @@ The editable source is [business-automation-model.excalidraw](diagrams/business-
 
 ## How to read it
 
-- **Rows are applications.** From the top: the Partner portal (every Shipper and Carrier outside Norvia, as Personas), the integration layer (API Management, Logic Apps and Service Bus), the TMS, the ERP, the Driver app, and the WMS, which is not built yet. Two bands underneath cut across all of them: the Integration console and the Simulator.
+- **Rows are applications.** From the top: the Partner portal (every Shipper and Carrier outside Norvia, as Personas), the integration layer (API Management, Logic Apps and Service Bus), the TMS, the ERP, the Driver app, and the WMS, which is not built yet. Three bands underneath cut across all of them: the Integration console, the Simulator and the Estate health check.
 - **Columns are process steps.** Each column is one business process, named by its outcome and tagged with its process IDs. The coloured bands group the columns into three value streams.
 - **A box sits in the row of the application that performs the step.** Its colour says how: yellow for a person acting, the row's own colour for a step the application or an integration flow does by itself, and grey dashed for something planned or reference data.
 - **Arrows are hand-offs.** Dashed grey arrows are planned flows or reference data.
@@ -23,7 +23,7 @@ The editable source is [business-automation-model.excalidraw](diagrams/business-
 
 **One decision splits the flow.** The Planner's Release step leads either to Book the Carrier (P4) or to Dispatch the Trip (P10, P11), depending on whether the Shipment goes to a Carrier or to the Own fleet. After that the two paths meet again at Execute and track (P5, P12).
 
-**Two things are not built.** The WMS handoff, where Fulfilment orders would enter the intake flow, and the sync of Rate Cards from the ERP to the TMS (E3), which today goes through the seed file.
+**One thing is not built.** The WMS handoff, where Fulfilment orders would enter the intake flow. Rate Cards are drawn as reference data: the seed file is their first load, and from then on Finance edits them in the ERP and the master-data sync ([E3](../processes/erp/e3-master-data-sync.md)) replicates each change to the TMS.
 
 ## The processes, left to right
 
@@ -41,11 +41,13 @@ The editable source is [business-automation-model.excalidraw](diagrams/business-
 | | Invoice the Shipper | [E1](../processes/erp/e1-invoicing.md) | The ERP issues one invoice per Shipper, monthly or on Invoice now, and a Logic App sends it to the Shipper's inbox. Finance corrects with a Credit note |
 | Carrier procure to pay | Settle the Carrier | [E2](../processes/erp/e2-carrier-invoice-matching.md) | A Carrier submits an invoice, Logic Apps relay it and each line's outcome, the ERP matches each line to its Carrier cost, and Finance decides the mismatches |
 
-## The two bands underneath
+## The three bands underneath
 
 The **Integration console** is for the Integration operator. It watches every hop of every process above, on one Message trail per correlation ID, and resubmits or discards failed runs and dead-lettered messages. It reads the estate's telemetry and stores nothing ([ADR 0017](../adr/0017-the-integration-console-reads-the-estates-telemetry-and-stores-nothing.md)).
 
 The **Simulator** plays the outside world and Norvia's people, as each Shipper, Carrier, Planner, Driver and Finance user, and only through the estate's real doors, so everything it does leaves a Message trail ([ADR 0039](../adr/0039-the-simulator-books-only-through-the-estates-real-doors.md)).
+
+The **Estate health check** is for the Integration operator too. It runs a checklist over the estate's configuration and cost and lists a Finding for each Check that fails. It takes part in no process step: locally it reads a snapshot of the estate's configuration, and in Azure the real estate, as its own managed identity with read roles only. It stores nothing ([applications/estate-health-check.md](../applications/estate-health-check.md), [operations/estate-health-check.md](../operations/estate-health-check.md)).
 
 ## Keeping it current
 

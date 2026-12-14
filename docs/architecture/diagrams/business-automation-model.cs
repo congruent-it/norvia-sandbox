@@ -17,7 +17,7 @@ IReadOnlyList<MatrixStep> steps = [
     new MatrixStep("b1", 1, "tms", 0, "auto", "Rate from the Shipper's Rate Card", "P2 · Freight Charge frozen"),
     new MatrixStep("b2", 1, "tms", 1, "person", "Assign to Own fleet or a Carrier", "P3 · Planner, with load check"),
     new MatrixStep("b3", 1, "tms", 2, "person", "Release the Shipment", "P3 · Planner"),
-    new MatrixStep("e0", 1, "erp", 0, "planned", "Rate Cards as master data", "Seed file today, E3 sync later"),
+    new MatrixStep("e0", 1, "erp", 0, "planned", "Rate Cards as master data", "E3 · seed file, then the sync"),
 
     new MatrixStep("c1", 2, "portal", 0, "person", "Confirm or reject the booking", "P4 · Carrier Persona"),
     new MatrixStep("c2", 2, "int", 0, "auto", "Send the request, relay the answer", "P4 · two Logic Apps"),
@@ -104,7 +104,7 @@ var spec = new MatrixSpec
 {
     Title = "Norvia Logistics · Business automation model",
     Subtitle = "Which application performs each business process step. Rows are applications, columns are the TMS and ERP business processes. Every hand-off between applications runs through the integration layer.",
-    Footnote = "Solid arrows are built flows, dashed grey arrows are planned or reference data. Sources: docs/processes (P1–P12, E1–E2), docs/architecture/c4.md, GLOSSARY.md and ADRs 0001, 0002 and 0012.",
+    Footnote = "Solid arrows are built flows, dashed grey arrows are planned or reference data. Sources: docs/processes (P1–P12, E1–E3), docs/architecture/c4.md, GLOSSARY.md and ADRs 0001, 0002 and 0012.",
     Lanes = [
         new MatrixLane("portal", "gray", "Partner portal", "Shippers and Carriers,\none Persona per party"),
         new MatrixLane("int", "violet", "Integration layer", "API Management,\nLogic Apps, Service Bus"),
@@ -121,6 +121,7 @@ var spec = new MatrixSpec
     Cross = [
         new MatrixCross("Integration console", "Integration operator", "pink", "Watches every hop of every process above, on one Message trail per correlation ID", "Finds the trail, shows failed Logic App runs and dead-lettered messages, and resubmits or discards them. It reads the estate's telemetry and stores nothing."),
         new MatrixCross("Simulator", "Presenter", "orange", "Plays the outside world and Norvia's people through the estate's real doors", "Books as each Shipper, answers and tracks as each Carrier, plans as the Planner, drives as each Driver and invoices as Finance, so every run leaves a Message trail."),
+        new MatrixCross("Estate health check", "Integration operator", "grape", "Audits the estate's configuration and cost against a checklist", "Lists a Finding for each Check that fails. It reads a snapshot locally and the real estate in Azure, as its own read-only identity, and stores nothing."),
     ],
     Steps = steps,
     Edges = edges,

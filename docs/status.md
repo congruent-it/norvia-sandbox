@@ -23,7 +23,6 @@ The estate (API Management, Logic Apps, Service Bus, monitoring, Entra) deploys 
 | Area | State | Issue |
 |---|---|---|
 | WMS | No application. Fulfilment Orders and Inventory exist only in the glossary and the scenario. Handoff from the WMS is deferred | [#911](https://github.com/congruent-it/norvia-sandbox/issues/911) |
-| E3 master-data sync, ERP UI forms | The Shipper, the Carrier, the Rate Card, the Carrier Rate Card, the Vehicle and the Driver are edited in the ERP API and replicated to the TMS. The ERP UI's forms are not built | [#907](https://github.com/congruent-it/norvia-sandbox/issues/907) |
 | Fuller Rate Card, re-rating | Deferred | [#908](https://github.com/congruent-it/norvia-sandbox/issues/908) |
 | Push Shipment progress to the Shipper | Deferred | [#909](https://github.com/congruent-it/norvia-sandbox/issues/909) |
 | Consignee tracking | The tracking code, the link, the TMS read and the Partner portal page are built ([P8](processes/tms/p8-shipper-visibility.md#consignee-tracking)), and so is the Consignee notification: an email with the link, sent when the Shipment is Collected and when a delivery window is agreed, from a Logic App of its own ([P7](processes/tms/p7-exception-handling.md#tell-the-consignee)). Its integration tests and the email resource in Azure are not built | [#910](https://github.com/congruent-it/norvia-sandbox/issues/910) |
