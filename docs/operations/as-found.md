@@ -199,6 +199,10 @@ A **scenario** is a named re-enactment: a [preset](#presets) plus the faults to 
 
 *What the audience sees.* The Carrier is told `202`. The Shipper's tracking screen stays on In transit. No email arrives. In the Integration console the message trail of the Transport Order shows the Carrier's send as `Succeeded` with `fault`, the Carrier-tracking run `Failed`, and the dead-lettered message with its reason, which the presenter can resubmit once the cause is fixed.
 
+![Two Partner portal screens. In the first, the Carrier Van Dijk Transport reports Delivered and Norvia accepts it. In the second, the Shipper's tracking screen for the same Transport Order still shows "In transit", with no Proof of delivery.](images/silent-carrier-incident.png)
+
+*The Carrier posted "delivered" and was told it was accepted, but the Shipper's screen never moved off "in transit", and nobody was told.*
+
 *How to fix it.* `infra/as-found.ps1 fixed` is the fix and the **fixed run**: the failed-run and dead-letter alerts exist and go to the action group, whose email receiver is who is told, and the Stale thresholds are set. Run the fault again to show the email arrive within minutes; the dead-letter alert stays until the queue is emptied. The mapping itself is Norvia's to correct with the Carrier ([failure-behaviour.md](../architecture/failure-behaviour.md)).
 
 ### The look-alike
