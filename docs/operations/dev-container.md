@@ -1,6 +1,6 @@
 # The dev container
 
-A dev container (`.devcontainer/`) carries the tools the Kubernetes slices of [ADR 0053](../adr/0053-kubernetes-runs-the-local-topology.md) need, so nobody installs `helm`, `kubectl` or a cluster on their own machine. All it asks of the host is a container runtime and an editor that supports dev containers (VS Code, JetBrains, or `devcontainer up`).
+A dev container (`.devcontainer/`) carries the tools the Kubernetes deployment of [ADR 0053](../adr/0053-kubernetes-runs-the-local-topology.md) needs, so nobody installs `helm`, `kubectl` or a cluster on their own machine. All it asks of the host is a container runtime and an editor that supports dev containers (VS Code, JetBrains, or `devcontainer up`).
 
 | Tool | Version from | Used by |
 |---|---|---|
@@ -10,7 +10,7 @@ A dev container (`.devcontainer/`) carries the tools the Kubernetes slices of [A
 | `helm` | `tool-versions.psd1` | the chart's template tests (`helm template`, `helm lint`), which are offline |
 | `kubeconform` | `tool-versions.psd1` | validating the rendered manifests |
 | `bicep` | `tool-versions.psd1`, with its SHA-256 | the estate's architecture tests (`bicep snapshot`) |
-| `kubectl` | `tool-versions.psd1` | the smoke script (#932) |
+| `kubectl` | `tool-versions.psd1` | the smoke script ([smoke-test-kubernetes.ps1](../../infra/smoke-test-kubernetes.ps1)) |
 
 ## Run the checks
 
@@ -34,6 +34,6 @@ It prints `file:line -> target` for every relative link whose file or directory 
 
 ## Not in the container
 
-- **A cluster.** The chart is tested offline. #932's smoke run needs a throwaway K3S (k3d or a K3S container) and starts it itself; it is not part of the image, and nobody's daily cluster lives here.
+- **A cluster.** The chart is tested offline. The Kubernetes smoke run needs a throwaway K3S (k3d or a K3S container) and starts it itself; it is not part of the image, and nobody's daily cluster lives here.
 - **Docker.** Aspire's own container needs are the host's ([running-locally.md](running-locally.md)), and the container does not change how the estate runs under Aspire.
 - **The Azure CLI and `azd`.** Only the scripts that deploy to Azure call them, and those are run from the host, as before.
