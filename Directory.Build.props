@@ -22,4 +22,14 @@
     <ThresholdStat>minimum</ThresholdStat>
     <ExcludeByAttribute>ExcludeFromCodeCoverage,GeneratedCode,CompilerGenerated</ExcludeByAttribute>
   </PropertyGroup>
+  <!--
+    Logic Apps local functions don't run in the isolated worker, so they don't reference it. Worker.Sdk 2.x generates
+    code for it by default, which then doesn't compile.
+  -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Functions'))">
+    <FunctionsEnableExecutorSourceGen>false</FunctionsEnableExecutorSourceGen>
+    <FunctionsEnableWorkerIndexing>false</FunctionsEnableWorkerIndexing>
+    <FunctionsAutoRegisterGeneratedMetadataProvider>false</FunctionsAutoRegisterGeneratedMetadataProvider>
+    <FunctionsAutoRegisterGeneratedFunctionsExecutor>false</FunctionsAutoRegisterGeneratedFunctionsExecutor>
+  </PropertyGroup>
 </Project>
