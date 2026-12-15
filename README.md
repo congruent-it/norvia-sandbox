@@ -1,6 +1,6 @@
 # Norvia sandbox
 
-A working integration estate for a fictional company, **Norvia Logistics B.V.**, a road freight and warehousing company based in Rotterdam. The sandbox builds Norvia's applications (TMS, WMS, ERP, Driver app, Partner portal, Integration console) as realistic .NET applications. They talk to each other only through Azure Integration Services: API Management, Logic Apps and Service Bus. The point is to demo the integration layer. Someone clicks through a UI in one application, watches the result appear in another, and sees exactly where it failed when it doesn't.
+A working integration estate for a fictional company, **Norvia Logistics B.V.**, a road freight and warehousing company based in Rotterdam. The sandbox builds Norvia's applications (TMS, ERP, Driver app, Partner portal, Integration console) as realistic .NET applications. The WMS is designed but not yet built. They talk to each other only through Azure Integration Services: API Management, Logic Apps and Service Bus. The point is to demo the integration layer. Someone clicks through a UI in one application, watches the result appear in another, and sees exactly where it failed when it doesn't.
 
 The estate can also run *as found*, reproducing the problems a health check would find (a missing dead-letter alert, a mapping that can't handle a Carrier status, marketplace orders routed to the wrong system), and fixing them one at a time.
 
@@ -11,7 +11,7 @@ The estate can also run *as found*, reproducing the problems a health check woul
 | System | Owns |
 |---|---|
 | **TMS** | Transport Orders, Shipments, Trips, Carrier bookings, Own fleet availability |
-| **WMS** | Fulfilment Orders, Inventory |
+| **WMS** | Fulfilment Orders, Inventory. Designed, not built yet ([status](docs/status.md)) |
 | **ERP** | Shipper, Carrier, Vehicle and Driver master data, Contracts, Rate Cards, invoicing |
 | **Driver app** | Nothing. Drivers receive Trips and report Stops through it |
 | **Partner portal** | Nothing at Norvia. It plays every outside Shipper and Carrier as a Persona |
@@ -55,8 +55,21 @@ The prerequisites, what `azd up` does, the smoke tests and the teardown are in [
 |---|---|
 | Running under Aspire | [running-locally.md](docs/operations/running-locally.md) |
 | Deploying to Azure | [deploying-to-azure.md](docs/operations/deploying-to-azure.md) |
+| Deploying to Kubernetes | [kubernetes.md](docs/operations/kubernetes.md) |
 
 What plays each Azure piece locally is in [local-vs-azure.md](docs/architecture/local-vs-azure.md).
+
+### Deploy it to Kubernetes
+
+The Helm chart in [deploy/helm/norvia/](deploy/helm/norvia/README.md) runs the **local topology** (the applications, SQL Server, the Service Bus emulators and the workers) on a Kubernetes cluster. It is not the Azure estate: there is no API Management, Logic Apps, Entra or Key Vault, and the as-found toggles stay Azure-only ([ADR 0053](docs/adr/0053-kubernetes-runs-the-local-topology.md)). Nodes must be amd64.
+
+```bash
+helm upgrade --install norvia deploy/helm/norvia -n norvia --create-namespace \
+  --set edge.baseDomain=norvia.example.org \
+  --set image.registry=registry.example.org/norvia
+```
+
+It needs a cluster with an ingress controller, a wildcard DNS record for the base domain, and the images pushed to a registry the cluster can pull from. The prerequisites, the values, HTTPS and the smoke script are in [kubernetes.md](docs/operations/kubernetes.md).
 
 ## Read more
 

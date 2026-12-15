@@ -21,7 +21,7 @@ Where to look. Terms are defined in [GLOSSARY.md](../GLOSSARY.md); the company b
 | Page | Read it when |
 |---|---|
 | [running-locally.md](operations/running-locally.md) | Running the estate under Aspire, running the tests, or using the local tokens and logs |
-| [dev-container.md](operations/dev-container.md) | Running the script gate, or later the chart's tests, without installing `helm`, `kubectl` or PowerShell on the host |
+| [dev-container.md](operations/dev-container.md) | Running the script gate and the chart's tests without installing `helm`, `kubectl` or PowerShell on the host |
 | [kubernetes.md](operations/kubernetes.md) | Deploying the sandbox to a Kubernetes cluster, setting the chart values, how the namespace is closed to other namespaces (network policy, internal-only ingress, quota), deciding whether `LocalAuth:Allowed` is safe, or running the Kubernetes smoke script |
 | [forgejo.md](operations/forgejo.md) | Setting up or checking the Forgejo pull mirror of this repository, what a sync triggers, the runner, CI or the API token |
 | [deploy/helm/norvia/README.md](../deploy/helm/norvia/README.md) | The Kubernetes chart: the data tier (SQL Server, Azurite, migrations as Jobs), how an application waits for the migrations, the two Service Bus emulators, the Partner API and agent MCP stand-ins, the workers, and the applications (TMS, ERP, Driver app, Integration console, Health check, Partner portal, Simulator) behind an ingress |

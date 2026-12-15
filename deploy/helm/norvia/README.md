@@ -65,7 +65,7 @@ helm upgrade --install norvia deploy/helm/norvia -n norvia \
 | `tms-web` | Signs in as the local operator: its own token for the API (`TmsApi__LocalTokens__*`, signed with the same key), behind `LocalAuth__Allowed`. It reads the `tms` database directly (the query side) and Azurite, and changes things only through `tms-api`. |
 | `localAuth.allowed` | `LocalAuth__Allowed` for every application that needs it (`true` by default; see `docs/operations/kubernetes.md`). |
 
-Not given, because Azure sets them: Entra (`TmsApi__Entra__*`, `Authentication__Schemes__Bearer__Authority`), the as-found toggles and Application Insights. Not in this slice: the Agents' settings of the two applications (`Agents__*`), which come with `agents.enabled`.
+Not given, because Azure sets them: Entra (`TmsApi__Entra__*`, `Authentication__Schemes__Bearer__Authority`), the as-found toggles and Application Insights. Also not given: the Agents' settings of the two applications (`Agents__*`); `agents.enabled` does not set them there.
 
 ## The ERP (#1018)
 
@@ -81,7 +81,7 @@ Not given, because Azure sets them: Entra (`TmsApi__Entra__*`, `Authentication__
 | `integration-console-web` | Manages both Service Bus emulators for the Dead-letter queues page (`LocalServiceBus__Namespaces__messaging__*` and `...__messaging-edge__*`, the second being the chart's `messaging-2`, each with the management port 5300), searches the Aspire dashboard for Message trails (`norvia.localTelemetryEnv`: `LocalTelemetry__DashboardUrl` and the API key from the `dashboard-api-key` Secret) and has no estate (`Estate__*` empty, a retention of 90 days as the placeholder). Restart it when the dashboard's key changes. |
 | `health-check-web` | Reads the estate-as-found snapshot (`Estate__Snapshot`), as under Aspire, and links to the console (`IntegrationConsole__Address`). Not given, because Azure sets it: Entra, the real estate's resource group and Service Bus namespace, and the cost view's TMS API address and scope. |
 
-The workers that call `erp-api` (Billing, Carrier cost, Shipper invoice, Carrier invoice and its outcome) now find it. Not given, because Azure sets them: Entra (`ErpApi__Entra__*`, the managed identity), the as-found toggles and Application Insights. Not in this slice: the Agents' settings of the two applications (`Agents__*`), which come with `agents.enabled`.
+The workers that call `erp-api` (Billing, Carrier cost, Shipper invoice, Carrier invoice and its outcome) now find it. Not given, because Azure sets them: Entra (`ErpApi__Entra__*`, the managed identity), the as-found toggles and Application Insights. Also not given: the Agents' settings of the two applications (`Agents__*`); `agents.enabled` does not set them there.
 
 ## The Partner portal and the Simulator (#1021)
 
