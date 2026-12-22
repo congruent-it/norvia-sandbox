@@ -37,6 +37,7 @@ The publisher's chart is missing or wrong for exactly the pieces #923 and #938 a
 ## Consequences
 
 - ADR 0004 (Bicep owns the estate, Aspire owns the apps) is about Azure and is not superseded. The Kubernetes deployment is outside it: the chart owns the apps there, and no estate exists. [local-vs-azure.md](../architecture/local-vs-azure.md) links this ADR.
+- ADR 0001 (integrated only through AIS) holds on Kubernetes through the stand-ins: no Azure Integration Services run there, so the applications talk through `LocalPartnerApi`, the workers and the Service Bus emulators, never directly. ADR 0001 says so.
 - The chart and the AppHost both know each application's settings. The check keeps them together, and a new setting in the AppHost fails it until the chart has it.
 - The chart owns what the publisher did not generate: the migrations as Jobs or hooks that finish before the applications, probes, the PVCs, a ConfigMap for the emulators' `Config.json` and the seed file (or an image that holds them), the namespace, policies, quota, limits and the ingress.
 - The Driver reports "disabled" flag file (`DriverReports__DisabledFlagPath`) is a file the Partner portal creates and `LocalDriverReportsWorker` reads, so under Aspire they share a disk and in two pods they do not. It needs a design decision (a shared volume, or the flag moves to the TMS or a table) in the chart's slice, and is not made here.
