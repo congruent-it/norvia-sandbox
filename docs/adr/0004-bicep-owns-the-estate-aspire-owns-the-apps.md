@@ -5,3 +5,7 @@ Infrastructure is split into two layers. Hand-written Bicep in `infra/` owns the
 ## Considered Options
 
 - **Aspire owns everything**, pulling the estate Bicep into the AppHost as template resources: a single deployment model, but it ties the estate's shape to Aspire's resource model, and APIM and Logic Apps Standard have no first-class support.
+
+## Consequences
+
+This split is about Azure. On Kubernetes no estate exists and the Helm chart owns the applications instead ([ADR 0053](0053-kubernetes-runs-the-local-topology.md)).

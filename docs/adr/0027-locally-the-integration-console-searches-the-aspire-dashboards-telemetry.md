@@ -29,3 +29,4 @@ The same dashboard feeds the Failed runs page locally. There are no Logic Apps t
 - No local telemetry reaches the estate. The AppHost gives no local app an Application Insights connection string, and an AppHost model test checks it.
 - The console depends on an HTTP API that Aspire documents but doesn't version. Its routes and OTLP JSON shape are pinned by `DashboardTrailSourceTests`, and an Aspire upgrade should be checked against a local booking.
 - Under `Aspire.Hosting.Testing` the dashboard is off, so the AppHost gives the console no dashboard, and search says it can't be run.
+- On Kubernetes the console searches the same way, against the standalone `aspire-dashboard` Deployment instead of the AppHost's dashboard, with the same limit that history does not survive a restart ([ADR 0053](0053-kubernetes-runs-the-local-topology.md)).
